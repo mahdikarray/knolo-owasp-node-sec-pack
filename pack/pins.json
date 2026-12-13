@@ -1,0 +1,7 @@
+{
+  "pack": "owasp-node-sec-pack",
+  "license": "Apache-2.0",
+  "image": "pack/files.v5",
+  "sha256": "7bf3f3c60fb56123ef933c496ba94d1a8596f028db5e8f991ca49e17fa794959",
+  "stateRoot": "sha256-a10b4e7872f2ebeedd268242dc231a7b551a0f7b22153d9ffcb0175240c18339"
+}
