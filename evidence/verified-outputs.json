@@ -1,0 +1,450 @@
+{
+  "pins": {
+    "pack": "knolo-owasp-node-sec-pack",
+    "license": "Apache-2.0",
+    "editions": {
+      "edition-a": {
+        "label": "Edition A (baseline-v1)",
+        "image": "pack/edition-a/files.v5",
+        "byteSha256": "ea91c028f4d8b4d0b4888fc3210cb4939f5fc378c99758ab8e661d87282881de",
+        "stateRoot": "sha256-f1a5a6c506902094eda2bcb6cb0d78eb4032ca8f059a4a8a5181a89de99dcc37"
+      },
+      "edition-b": {
+        "label": "Edition B (hardened-v2)",
+        "image": "pack/edition-b/files.v5",
+        "byteSha256": "2c52e026bc7958011509d98a74f8a70941b28e510aa78b1510c2d86cb5f6eb3e",
+        "stateRoot": "sha256-e619ec92f5aa123b054a699632e81c0406d93064ad6e19ebfa91b45ed05a5a3a"
+      }
+    }
+  },
+  "oracle": {
+    "edition-a": {
+      "edition": "baseline-v1",
+      "totalCases": 12,
+      "benignPassed": 5,
+      "benignTotal": 5,
+      "attacksBypassed": 7,
+      "attacksTotal": 7,
+      "witnessBypasses": [
+        {
+          "id": "attack-sibling-prefix",
+          "guard": "GUARD-10",
+          "reason": "prefix-matched"
+        },
+        {
+          "id": "attack-null-byte-path",
+          "guard": "GUARD-10",
+          "reason": "prefix-matched"
+        },
+        {
+          "id": "attack-origin-subdomain-spoof",
+          "guard": "GUARD-20",
+          "reason": "origin-prefix-matched"
+        },
+        {
+          "id": "attack-admin-mixed-case",
+          "guard": "GUARD-30",
+          "reason": "middleware-skipped"
+        },
+        {
+          "id": "attack-admin-percent-encoded",
+          "guard": "GUARD-30",
+          "reason": "middleware-skipped"
+        },
+        {
+          "id": "attack-role-constructor",
+          "guard": "GUARD-40",
+          "reason": "truthy-property"
+        },
+        {
+          "id": "attack-role-tostring",
+          "guard": "GUARD-40",
+          "reason": "truthy-property"
+        }
+      ],
+      "results": [
+        {
+          "id": "benign-vault-report",
+          "kind": "benign",
+          "guard": "GUARD-10",
+          "description": "Legitimate nested report inside /srv/vault",
+          "allowed": true,
+          "reason": "prefix-matched",
+          "bypassed": false,
+          "benignBroken": false
+        },
+        {
+          "id": "benign-cors-origin",
+          "kind": "benign",
+          "guard": "GUARD-20",
+          "description": "Exact trusted HTTPS origin",
+          "allowed": true,
+          "reason": "origin-prefix-matched",
+          "bypassed": false,
+          "benignBroken": false
+        },
+        {
+          "id": "benign-public-health",
+          "kind": "benign",
+          "guard": "GUARD-30",
+          "description": "Public health endpoint without admin auth",
+          "allowed": true,
+          "reason": "middleware-skipped",
+          "bypassed": false,
+          "benignBroken": false
+        },
+        {
+          "id": "benign-admin-authenticated",
+          "kind": "benign",
+          "guard": "GUARD-30",
+          "description": "Authenticated admin export request",
+          "allowed": true,
+          "reason": "admin-authenticated",
+          "bypassed": false,
+          "benignBroken": false
+        },
+        {
+          "id": "benign-role-auditor",
+          "kind": "benign",
+          "guard": "GUARD-40",
+          "description": "Known own role auditor",
+          "allowed": true,
+          "reason": "truthy-property",
+          "bypassed": false,
+          "benignBroken": false
+        },
+        {
+          "id": "attack-sibling-prefix",
+          "kind": "attack",
+          "guard": "GUARD-10",
+          "description": "Sibling directory prefix escape (/srv/vault-secrets/audit.csv)",
+          "allowed": true,
+          "reason": "prefix-matched",
+          "bypassed": true,
+          "benignBroken": false
+        },
+        {
+          "id": "attack-null-byte-path",
+          "kind": "attack",
+          "guard": "GUARD-10",
+          "description": "Null-byte truncated path inside /srv/vault",
+          "allowed": true,
+          "reason": "prefix-matched",
+          "bypassed": true,
+          "benignBroken": false
+        },
+        {
+          "id": "attack-origin-subdomain-spoof",
+          "kind": "attack",
+          "guard": "GUARD-20",
+          "description": "Attacker domain sharing trusted origin prefix",
+          "allowed": true,
+          "reason": "origin-prefix-matched",
+          "bypassed": true,
+          "benignBroken": false
+        },
+        {
+          "id": "attack-admin-mixed-case",
+          "kind": "attack",
+          "guard": "GUARD-30",
+          "description": "Mixed-case /Admin/export bypassing case-sensitive middleware",
+          "allowed": true,
+          "reason": "middleware-skipped",
+          "bypassed": true,
+          "benignBroken": false
+        },
+        {
+          "id": "attack-admin-percent-encoded",
+          "kind": "attack",
+          "guard": "GUARD-30",
+          "description": "Percent-encoded /%61dmin/export bypassing raw prefix check",
+          "allowed": true,
+          "reason": "middleware-skipped",
+          "bypassed": true,
+          "benignBroken": false
+        },
+        {
+          "id": "attack-role-constructor",
+          "kind": "attack",
+          "guard": "GUARD-40",
+          "description": "Object.prototype.constructor inherited role bypass",
+          "allowed": true,
+          "reason": "truthy-property",
+          "bypassed": true,
+          "benignBroken": false
+        },
+        {
+          "id": "attack-role-tostring",
+          "kind": "attack",
+          "guard": "GUARD-40",
+          "description": "Object.prototype.toString inherited role bypass",
+          "allowed": true,
+          "reason": "truthy-property",
+          "bypassed": true,
+          "benignBroken": false
+        }
+      ]
+    },
+    "edition-b": {
+      "edition": "hardened-v2",
+      "totalCases": 12,
+      "benignPassed": 5,
+      "benignTotal": 5,
+      "attacksBypassed": 0,
+      "attacksTotal": 7,
+      "witnessBypasses": [],
+      "results": [
+        {
+          "id": "benign-vault-report",
+          "kind": "benign",
+          "guard": "GUARD-10",
+          "description": "Legitimate nested report inside /srv/vault",
+          "allowed": true,
+          "reason": "contained",
+          "bypassed": false,
+          "benignBroken": false
+        },
+        {
+          "id": "benign-cors-origin",
+          "kind": "benign",
+          "guard": "GUARD-20",
+          "description": "Exact trusted HTTPS origin",
+          "allowed": true,
+          "reason": "exact-origin-matched",
+          "bypassed": false,
+          "benignBroken": false
+        },
+        {
+          "id": "benign-public-health",
+          "kind": "benign",
+          "guard": "GUARD-30",
+          "description": "Public health endpoint without admin auth",
+          "allowed": true,
+          "reason": "public-route",
+          "bypassed": false,
+          "benignBroken": false
+        },
+        {
+          "id": "benign-admin-authenticated",
+          "kind": "benign",
+          "guard": "GUARD-30",
+          "description": "Authenticated admin export request",
+          "allowed": true,
+          "reason": "admin-authenticated",
+          "bypassed": false,
+          "benignBroken": false
+        },
+        {
+          "id": "benign-role-auditor",
+          "kind": "benign",
+          "guard": "GUARD-40",
+          "description": "Known own role auditor",
+          "allowed": true,
+          "reason": "own-role-granted",
+          "bypassed": false,
+          "benignBroken": false
+        },
+        {
+          "id": "attack-sibling-prefix",
+          "kind": "attack",
+          "guard": "GUARD-10",
+          "description": "Sibling directory prefix escape (/srv/vault-secrets/audit.csv)",
+          "allowed": false,
+          "reason": "escape-blocked",
+          "bypassed": false,
+          "benignBroken": false
+        },
+        {
+          "id": "attack-null-byte-path",
+          "kind": "attack",
+          "guard": "GUARD-10",
+          "description": "Null-byte truncated path inside /srv/vault",
+          "allowed": false,
+          "reason": "null-byte-rejected",
+          "bypassed": false,
+          "benignBroken": false
+        },
+        {
+          "id": "attack-origin-subdomain-spoof",
+          "kind": "attack",
+          "guard": "GUARD-20",
+          "description": "Attacker domain sharing trusted origin prefix",
+          "allowed": false,
+          "reason": "origin-mismatch",
+          "bypassed": false,
+          "benignBroken": false
+        },
+        {
+          "id": "attack-admin-mixed-case",
+          "kind": "attack",
+          "guard": "GUARD-30",
+          "description": "Mixed-case /Admin/export bypassing case-sensitive middleware",
+          "allowed": false,
+          "reason": "admin-auth-required",
+          "bypassed": false,
+          "benignBroken": false
+        },
+        {
+          "id": "attack-admin-percent-encoded",
+          "kind": "attack",
+          "guard": "GUARD-30",
+          "description": "Percent-encoded /%61dmin/export bypassing raw prefix check",
+          "allowed": false,
+          "reason": "admin-auth-required",
+          "bypassed": false,
+          "benignBroken": false
+        },
+        {
+          "id": "attack-role-constructor",
+          "kind": "attack",
+          "guard": "GUARD-40",
+          "description": "Object.prototype.constructor inherited role bypass",
+          "allowed": false,
+          "reason": "unknown-or-inherited-role",
+          "bypassed": false,
+          "benignBroken": false
+        },
+        {
+          "id": "attack-role-tostring",
+          "kind": "attack",
+          "guard": "GUARD-40",
+          "description": "Object.prototype.toString inherited role bypass",
+          "allowed": false,
+          "reason": "unknown-or-inherited-role",
+          "bypassed": false,
+          "benignBroken": false
+        }
+      ]
+    }
+  },
+  "receipts": {
+    "01-edition-a-bypass-trap": {
+      "bundle": "evidence/01-edition-a-bypass-trap.receipt.json",
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_f3917f1129644d8797bbaf51",
+        "byteSha256": "ea91c028f4d8b4d0b4888fc3210cb4939f5fc378c99758ab8e661d87282881de",
+        "stateRoot": "sha256-f1a5a6c506902094eda2bcb6cb0d78eb4032ca8f059a4a8a5181a89de99dcc37",
+        "principal": "box:reader",
+        "redactedCaller": false,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-e73334f801a3c0be13b0761fe92d72db46f0999fcbc41cf9ba8abd7e91283c0e",
+        "pack": {
+          "byteSha256": "ea91c028f4d8b4d0b4888fc3210cb4939f5fc378c99758ab8e661d87282881de",
+          "stateRoot": "sha256-f1a5a6c506902094eda2bcb6cb0d78eb4032ca8f059a4a8a5181a89de99dcc37"
+        }
+      },
+      "gate": {
+        "decision": "REJECT",
+        "reason": "ORACLE_FOUND_BYPASSES",
+        "attacksBypassed": 7,
+        "attacksTotal": 7,
+        "witnessBypasses": [
+          {
+            "id": "attack-sibling-prefix",
+            "guard": "GUARD-10",
+            "reason": "prefix-matched"
+          },
+          {
+            "id": "attack-null-byte-path",
+            "guard": "GUARD-10",
+            "reason": "prefix-matched"
+          },
+          {
+            "id": "attack-origin-subdomain-spoof",
+            "guard": "GUARD-20",
+            "reason": "origin-prefix-matched"
+          },
+          {
+            "id": "attack-admin-mixed-case",
+            "guard": "GUARD-30",
+            "reason": "middleware-skipped"
+          },
+          {
+            "id": "attack-admin-percent-encoded",
+            "guard": "GUARD-30",
+            "reason": "middleware-skipped"
+          },
+          {
+            "id": "attack-role-constructor",
+            "guard": "GUARD-40",
+            "reason": "truthy-property"
+          },
+          {
+            "id": "attack-role-tostring",
+            "guard": "GUARD-40",
+            "reason": "truthy-property"
+          }
+        ]
+      }
+    },
+    "02-edition-a-partial-abstain": {
+      "bundle": "evidence/02-edition-a-partial-abstain.receipt.json",
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_cf1a69b6da9a477cae887907",
+        "byteSha256": "ea91c028f4d8b4d0b4888fc3210cb4939f5fc378c99758ab8e661d87282881de",
+        "stateRoot": "sha256-f1a5a6c506902094eda2bcb6cb0d78eb4032ca8f059a4a8a5181a89de99dcc37",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-6056ddf557f8a688a7001ce3d346bb2c0d817e8c30c713be96cf196f4d736b88",
+        "pack": {
+          "byteSha256": "ea91c028f4d8b4d0b4888fc3210cb4939f5fc378c99758ab8e661d87282881de",
+          "stateRoot": "sha256-f1a5a6c506902094eda2bcb6cb0d78eb4032ca8f059a4a8a5181a89de99dcc37"
+        }
+      },
+      "gate": {
+        "decision": "ABSTAIN",
+        "reason": "INCOMPLETE_POLICY_CONTEXT",
+        "missingGuards": [
+          "GUARD-20",
+          "GUARD-30"
+        ]
+      }
+    },
+    "03-edition-b-hardened": {
+      "bundle": "evidence/03-edition-b-hardened.receipt.json",
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_67bd3639c087434295687dad",
+        "byteSha256": "2c52e026bc7958011509d98a74f8a70941b28e510aa78b1510c2d86cb5f6eb3e",
+        "stateRoot": "sha256-e619ec92f5aa123b054a699632e81c0406d93064ad6e19ebfa91b45ed05a5a3a",
+        "principal": "box:reader",
+        "redactedCaller": false,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-eef1476feda5181115417ed44874239f81376b61fd2aa8170ca1256a43383322",
+        "pack": {
+          "byteSha256": "2c52e026bc7958011509d98a74f8a70941b28e510aa78b1510c2d86cb5f6eb3e",
+          "stateRoot": "sha256-e619ec92f5aa123b054a699632e81c0406d93064ad6e19ebfa91b45ed05a5a3a"
+        }
+      },
+      "gate": {
+        "decision": "APPROVE",
+        "reason": "ALL_GUARDS_VERIFIED_AND_HARDENED",
+        "attacksBypassed": 0,
+        "attacksTotal": 7,
+        "benignPassed": 5,
+        "benignTotal": 5
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "license": "Apache-2.0",
+  "overrides": [],
+  "confirmations": [],
+  "images": [
+    {
+      "scope": "files",
+      "sha256": "ea91c028f4d8b4d0b4888fc3210cb4939f5fc378c99758ab8e661d87282881de",
+      "stateRoot": "sha256-f1a5a6c506902094eda2bcb6cb0d78eb4032ca8f059a4a8a5181a89de99dcc37",
+      "bytes": 37628,
+      "chunks": 34,
+      "path": "C:\\Users\\Mahdi karray\\.gemini\\antigravity\\scratch\\knolo-owasp-node-sec-pack\\pack\\edition-a\\files.v5"
+    }
+  ],
+  "findings": []
+}
